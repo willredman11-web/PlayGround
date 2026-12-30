@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#11100e">
+  <title>ASHES OF THE ARENA</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Ashes of the Arena home"><span class="brand-mark">A</span><span><b>ASHES</b><small>OF THE ARENA</small></span></a>
+      <div class="season"><span class="live-dot"></span> THE BLOOD SEASON <i>·</i> CHAPTER I</div>
+      <div class="top-right"><span class="currency"><span class="coin">◉</span><b id="gold">120</b><small>DENARII</small></span><button class="icon-button" id="soundBtn" title="Toggle sound" aria-label="Toggle sound">♫</button><button class="icon-button" id="helpBtn" title="Controls" aria-label="Show controls">?</button></div>
+    </header>
+    <main>
+      <section class="intro-row">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> A FIGHTER'S STORY</div><h1>Earn your <em>freedom.</em></h1><p class="intro-copy">Rome took everything. The arena is where you take it back.</p></div>
+        <div class="chapter-stamp"><span>YOUR LEGEND</span><b id="chapterLabel">I</b><small id="progressLabel">0 / 4 VICTORIES</small></div>
+      </section>
+      <section class="game-layout">
+        <div class="left-column">
+          <div class="arena-card">
+            <div class="arena-topline"><div><span class="arena-kicker">CAPUA · THE OLD QUARRY</span><h2 id="boutTitle">THE FIRST TRIAL</h2></div><div class="round-pill" id="roundPill">BOUT 01 <i>•</i> UNRANKED</div></div>
+            <div class="canvas-wrap">
+              <canvas id="arena" width="1000" height="570" aria-label="Gladiator arena combat"></canvas>
+              <div class="fight-hud" id="fightHud" hidden>
+                <div class="fighter-hud player-hud"><div class="hud-name"><b>THE EXILE</b><span id="playerArmor">IRON / SCUTUM</span></div><div class="bar-track"><span id="playerHealth"></span></div><div class="resource-row"><span>VITALITY</span><b id="playerHpText">100 / 100</b><div class="stamina-track"><i id="playerStamina"></i></div></div></div>
+                <div class="versus">VS</div>
+                <div class="fighter-hud enemy-hud"><div class="hud-name"><b id="enemyName">VARRO'S HOUND</b><span id="enemyArmor">GLADIUS / NET</span></div><div class="bar-track enemy-track"><span id="enemyHealth"></span></div><div class="resource-row enemy-resource"><span>VITALITY</span><b id="enemyHpText">80 / 80</b></div></div>
+                <div class="combo-display" id="comboDisplay"></div>
+              </div>
+              <div class="battle-callout" id="battleCallout"><div class="callout-label"><span class="live-dot"></span> YOUR STORY BEGINS</div><h3>The crowd wants<br><em>a champion.</em></h3><p>Four trials stand between you and the man who sold your family.</p><button class="primary-button" id="startBtn">ENTER THE ARENA <span>→</span></button><div class="callout-foot">NO MERCY. NO CHAINS. ONLY GLORY.</div></div>
+              <div class="result-card" id="resultCard" hidden><span class="result-kicker" id="resultKicker">VICTORY</span><h3 id="resultTitle">THE CROWD REMEMBERS.</h3><p id="resultText">A name is worth more than gold.</p><div class="reward-line">✦ <b id="rewardGold">+40</b> DENARII <span>·</span> <b id="rewardXp">+120</b> RENOWN</div><button class="primary-button" id="continueBtn">CLAIM YOUR REWARD <span>→</span></button></div>
+              <div class="event-toast" id="eventToast" aria-live="polite"></div>
+            </div>
+            <div class="arena-controls"><div class="combat-hint"><span class="keycap">A</span><span class="keycap">D</span> MOVE <span class="hint-divider">/</span><span class="keycap">W</span> JUMP <span class="hint-divider">/</span><span class="keycap">S</span> CROUCH</div><div class="combat-hint"><span class="keycap accent-key">J</span> STRIKE <span class="keycap accent-key">K</span> HEAVY <span class="keycap blue-key">L</span> GUARD <span class="keycap">Q</span> RALLY</div></div>
+          </div>
+          <div class="mobile-controls" id="mobileControls"><div class="touch-cluster"><button data-key="a" aria-label="Move left">◀</button><button data-key="d" aria-label="Move right">▶</button><button data-key="w" aria-label="Jump">↟</button></div><div class="touch-cluster attack-cluster"><button data-key="l" class="guard-touch" aria-label="Guard">◈</button><button data-key="j" class="attack-touch" aria-label="Strike">⚔</button><button data-key="k" class="heavy-touch" aria-label="Heavy attack">✦</button><button data-key="q" class="rally-touch" aria-label="Rally">✹</button></div></div>
+          <div class="story-strip"><span class="story-icon">✧</span><div><b id="storyTitle">A LEGIONARY BETRAYED</b><p id="storyText">“They took our land. They took my name. They will not take my life.”</p></div><span class="story-quote">— THE EXILE</span></div>
+        </div>
+        <aside class="right-column">
+          <div class="panel fighter-panel"><div class="panel-heading"><div><span class="section-kicker">YOUR FIGHTER</span><h3>The Exile</h3></div><button class="text-button" id="customizeBtn">CUSTOMIZE <span>↗</span></button></div>
+            <div class="fighter-portrait"><div class="portrait-glow"></div><canvas id="portrait" width="300" height="180" aria-label="Your gladiator portrait"></canvas><div class="level-tag">LVL <b id="level">01</b></div><div class="portrait-caption"><span id="fighterTitle">THE UNCHAINED</span><div class="xp-track"><i id="xpBar"></i></div></div></div>
+            <div class="stat-grid"><div><span>MIGHT</span><b id="mightStat">12</b><i>✦✦✦</i></div><div><span>AGILITY</span><b id="agilityStat">10</b><i>✦✦</i></div><div><span>GRIT</span><b id="gritStat">14</b><i>✦✦✦✦</i></div></div>
+            <div class="loadout"><div class="loadout-title">EQUIPPED ARSENAL <span>01 / 04</span></div><button class="gear-item" id="weaponBtn"><span class="gear-icon weapon-icon">⚔</span><span><b id="weaponName">IRON GLADIUS</b><small id="weaponDesc">Quick · Balanced · 18 DMG</small></span><span class="gear-chevron">›</span></button><button class="gear-item" id="armorBtn"><span class="gear-icon armor-icon">⬡</span><span><b id="armorName">SCUTUM & LORICA</b><small id="armorDesc">Heavy guard · +15% block</small></span><span class="gear-chevron">›</span></button></div>
+          </div>
+          <div class="panel next-panel"><div class="next-top"><span class="section-kicker">NEXT OPPONENT</span><span class="difficulty"><i></i><i></i><i></i><i class="dim"></i></span></div><div class="next-enemy"><div class="enemy-sigil" id="enemySigil">I</div><div><b id="nextEnemyName">VARRO'S HOUND</b><small id="nextEnemyType">ROGUE LEGIONARY · CAPUA</small></div></div><p id="enemyQuote">“A little exile with a little blade. How quaint.”</p><div class="reward-preview"><span>WIN REWARD</span><b>◉ <i id="previewGold">40</i> DENARII</b></div></div>
+          <button class="armory-button" id="armoryBtn"><span>⚒</span><span>VISIT THE ARMOURY<small>UPGRADE YOUR EDGE</small></span><b>→</b></button>
+        </aside>
+      </section>
+      <footer><span>© MMXXV · ASHES OF THE ARENA</span><span>AN ORIGINAL TALE OF BLOOD, IRON & FREEDOM</span><button id="resetBtn">RESET STORY</button></footer>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><span class="section-kicker" id="modalEyebrow">THE ARMOURY</span><h2 id="modalTitle">Choose your edge.</h2><p id="modalLead">A good fighter knows when to trade coin for steel.</p><div class="modal-options" id="modalOptions"></div><div class="modal-note" id="modalNote">YOUR CHOICES ARE SAVED LOCALLY.</div></section></div>
+  <div class="toast" id="toast" aria-live="polite"></div>
+  <script src="game.js"></script>
+</body>
+</html>
